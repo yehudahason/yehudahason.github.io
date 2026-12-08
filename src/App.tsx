@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import PortfolioBackground from "./components/PortfolioBackground";
 import ProjectCard from "./components/ProjectCard";
 import {
   ArrowDown,
@@ -18,6 +19,8 @@ import {
   X,
 } from "lucide-react";
 import { projects, type Category, type Project } from "./projects";
+import SocialHero from "./components/SocialHero";
+import WhatsApp from "./components/WhatsApp";
 
 const categories = [
   "All Projects",
@@ -27,12 +30,30 @@ const categories = [
   "Full Stack",
   // "E-commerce",
 ] as const;
-const social = {
+export const social = {
   github: "https://github.com/yehudahason",
   linkedin: "https://www.linkedin.com/in/yehuda-hason-974aa62ab/",
   email: "yehudaxt@gmail.com",
 };
 
+const skills = [
+  "React",
+  "TypeScript",
+  "JavaScript",
+  "Next.js",
+  "Tailwind CSS",
+  "HTML & CSS",
+  "Go",
+  "Node.js",
+  "Express.js",
+  "PostgreSQL",
+  "Supabase",
+  "Git",
+  "Docker",
+  "Figma",
+  "Vps",
+  "Linux",
+];
 export default function App() {
   const [dark, setDark] = useState(() => {
     try {
@@ -79,15 +100,17 @@ export default function App() {
   }
   return (
     <div className="site-shell">
+      <WhatsApp padding={2} />
+      <PortfolioBackground dark={dark} />
       <header className="site-header">
         <div className="container nav-inner">
           <a className="brand" href="#home" onClick={closeMobile}>
-            <span className="brand-symbol">
+            {/* <span className="brand-symbol">
               Y<span>.</span>
-            </span>
+            </span> */}
             <span className="brand-separator" />
             <span className="brand-label">
-              developer
+              Yehuda Hason
               <br />
               portfolio
             </span>
@@ -160,28 +183,7 @@ export default function App() {
                 More about me <ArrowDown size={17} />
               </a>
             </div>
-            <div className="hero-social">
-              <span>FIND ME ON</span>
-              <a
-                href={social.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-              >
-                <Github size={18} />
-              </a>
-              <a
-                href={social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={18} />
-              </a>
-              <a href={`mailto:${social.email}`} aria-label="Email">
-                <Mail size={18} />
-              </a>
-            </div>
+            <SocialHero />
           </div>
           <div className="hero-visual" aria-hidden="true">
             <div className="hero-orbit orbit-one" />
@@ -251,7 +253,8 @@ export default function App() {
             <span className="stat-separator" />
             <div>
               <strong>
-                10<span>+</span>
+                {skills.length}
+                <span>+</span>
               </strong>
               <p>Technologies used</p>
             </div>
@@ -377,20 +380,7 @@ export default function App() {
                 </p>
                 <h3>MY TOOLBOX</h3>
                 <div className="skills">
-                  {[
-                    "React",
-                    "TypeScript",
-                    "JavaScript",
-                    "Next.js",
-                    "Tailwind CSS",
-                    "HTML & CSS",
-                    "Go",
-                    "Node.js",
-                    "PostgreSQL",
-                    "Supabase",
-                    "Git",
-                    "Docker",
-                  ].map((skill) => (
+                  {skills.map((skill) => (
                     <span key={skill}>{skill}</span>
                   ))}
                 </div>
@@ -413,30 +403,24 @@ export default function App() {
               always open to discussing new projects and opportunities.
             </p>
             <a href={`mailto:${social.email}`} className="primary-btn">
-              Let's build something <ArrowUpRight size={19} />
+              Email me <ArrowUpRight size={19} />
             </a>
             <div className="contact-bottom">
               <span>HAVE AN IDEA? LET'S MAKE IT REAL.</span>
-              <ArrowUpRight size={25} />
+              <SocialHero />
             </div>
           </div>
         </section>
       </main>
       <footer className="footer container">
         <div className="footer-brand">
-          <span>
+          {/* <span>
             Y<span>.</span>
-          </span>
+          </span> */}
           <small>Designed & developed with care.</small>
         </div>
         <p>© {new Date().getFullYear()} Yehuda Hason. All rights reserved.</p>
         <div className="footer-links">
-          <a href={social.github} target="_blank" rel="noopener noreferrer">
-            GitHub
-          </a>
-          <a href={social.linkedin} target="_blank" rel="noopener noreferrer">
-            LinkedIn
-          </a>
           <a href="#home">Back to top ↑</a>
         </div>
       </footer>

@@ -84,6 +84,30 @@ h3,
 
 .site-shell {
   overflow: hidden;
+  isolation: isolate;
+}
+
+.whatsapp-link {
+  z-index: 40;
+}
+
+.whatsapp-tooltip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  visibility: hidden;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: #233044;
+  color: #fff;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.whatsapp-link:hover .whatsapp-tooltip,
+.whatsapp-link:focus-visible .whatsapp-tooltip {
+  visibility: visible;
 }
 
 .site-header {
@@ -297,21 +321,59 @@ h3,
 }
 
 .hero-social {
+  border: 1px solid #5a81b6;
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: clamp(8px, calc(20vw - 64px), 24px);
   margin-top: 70px;
   color: var(--muted);
+  width: fit-content;
+  padding: 8px 16px;
+  border-radius: 8px;
+}
+.hero-social-links {
+  display: flex;
+  align-items: center;
+  gap: inherit;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:root.dark .hero-social {
+  border: 1px solid #5a81b6;
 }
 
 .hero-social > span {
   color: var(--muted);
-  font-size: 9px;
-  margin-right: 7px;
+  font-size: 10.89px;
+  letter-spacing: 2.42px;
+  margin-right: 8.47px;
+  white-space: nowrap;
 }
 
+.hero-social a {
+  display: flex;
+  padding: 6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+.hero-social .whatsapp-link {
+  padding: 5px;
+  border-radius: 50%;
+  color: #121221;
+}
+:root.dark .hero-social .whatsapp-link {
+  padding: 5px;
+  border-radius: 50%;
+  color: #f1f1f1;
+}
 .hero-social a:hover {
-  color: var(--accent);
+  color: #112222;
+  border: 1px solid blue;
+}
+:root.dark .hero-social a:hover {
+  color: #f1f1f1;
+  border: 1px solid #f0f0f0;
 }
 
 .hero-visual {
@@ -994,10 +1056,14 @@ h3,
   position: relative;
   overflow: hidden;
   border-radius: 20px;
-  background: #161b35;
-  color: white;
+  background: #f0f0f0;
+  color: #242424;
   text-align: center;
   padding: 70px 40px 28px;
+}
+:root.dark .contact-panel {
+  background: #161b35;
+  color: white;
 }
 
 .contact-glow {
@@ -1014,9 +1080,16 @@ h3,
 
 .contact-panel .section-kicker {
   justify-content: center;
+  color: #294865;
+}
+:root.dark .contact-panel .section-kicker {
+  justify-content: center;
   color: #a1b3c4;
 }
 
+:root.dark .contact-panel .section-kicker {
+  color: #a1b3c4;
+}
 .contact-panel h2 {
   position: relative;
   font-size: clamp(43px, 5.3vw, 67px);
@@ -1026,17 +1099,24 @@ h3,
 }
 
 .contact-panel h2 em {
-  color: #b1c1cf;
+  color: #698197;
   font-style: normal;
+}
+
+:root.dark .contact-panel h2 em {
+  color: #b1c1cf;
 }
 
 .contact-panel > p {
   position: relative;
   max-width: 500px;
   margin: 0 auto 24px;
-  color: #b6bdcf;
+  color: #121212;
   font-size: 13px;
   line-height: 1.9;
+}
+:root.dark .contact-panel > p {
+  color: #b6bdcf;
 }
 
 .contact-panel > .primary-btn {
@@ -1046,14 +1126,22 @@ h3,
 .contact-bottom {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  border-top: 1px solid #ffffff20;
-  margin-top: 64px;
+  align-items: flex-end;
+
+  margin-top: 24px;
   padding-top: 24px;
-  color: #a5aac1;
+  color: #2d2f39;
   font-size: 9px;
   letter-spacing: 1.7px;
   font-weight: 800;
+}
+
+.contact-bottom span {
+  display: flex;
+  align-items: center;
+}
+:root.dark .contact-bottom {
+  color: #a5aac1;
 }
 
 .footer {
@@ -1325,6 +1413,11 @@ h3,
   .contact-bottom {
     margin-top: 48px;
   }
+  .contact-bottom {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
 }
 
 @media (max-width: 390px) {
@@ -1355,5 +1448,129 @@ h3,
 
   .project-art {
     height: 210px;
+  }
+}
+
+.portfolio-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.portfolio-background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 15% 20%, #edeef0 0%, transparent 48%),
+    radial-gradient(ellipse at 85% 70%, #f0f0f1 0%, transparent 50%), #fafafa;
+}
+
+.dark .portfolio-background::before {
+  background: #0f1418 url("./portfolio-background.png") center / cover no-repeat;
+}
+
+:root:not(.dark) .portfolio-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#686d751c 1px, transparent 1px),
+    linear-gradient(90deg, #686d751c 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.portfolio-background canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.portfolio-sun {
+  position: absolute;
+  top: clamp(105px, 18vh, 180px);
+  left: clamp(12px, 8vw, 130px);
+  width: clamp(96px, 17vw, 230px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fff3d6,
+    #f9cb6e 30%,
+    #ffc86625 56%,
+    transparent 71%
+  );
+}
+
+.portfolio-sun::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  border-radius: inherit;
+  background: repeating-conic-gradient(
+    from 7deg,
+    transparent 0deg 13deg,
+    #e9a52c55 16deg,
+    transparent 19deg 30deg
+  );
+  mask-image: radial-gradient(
+    circle,
+    transparent 28%,
+    #000 42%,
+    transparent 70%
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-background::before {
+    animation: portfolio-background-drift 24s ease-in-out infinite alternate;
+  }
+
+  :root:not(.dark) .portfolio-background::before {
+    animation-name: light-background-drift;
+  }
+
+  .portfolio-sun {
+    animation: portfolio-sun-glow 7s ease-in-out infinite alternate;
+  }
+
+  .portfolio-sun::before {
+    animation: portfolio-sun-rays 36s linear infinite;
+  }
+}
+
+@keyframes portfolio-sun-glow {
+  from {
+    transform: translateY(0) scale(0.96);
+  }
+  to {
+    transform: translateY(-12px) scale(1.06);
+  }
+}
+
+@keyframes portfolio-sun-rays {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes light-background-drift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.24) translate(8%, -7%);
+  }
+}
+
+@keyframes portfolio-background-drift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06) translate(-1%, 1%);
   }
 }

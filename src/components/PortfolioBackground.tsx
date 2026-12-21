@@ -9,15 +9,24 @@ export default function PortfolioBackground({ dark }: { dark: boolean }) {
     if (!canvas || !context) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const particles = Array.from({ length: 60 }, () => ({
+    const colors = ["#90ceef", "#61bde2", "#909ce3"];
+    const particles = Array.from({ length: 90 }, () => ({
       x: Math.random(),
       y: Math.random(),
       radius: 0.5 + Math.random() * 1.5,
-      speed: 4 + Math.random() * 12,
+      vx: (Math.random() - 0.5) * 22,
+      vy: (Math.random() - 0.5) * 22,
+      color: colors[Math.floor(Math.random() * colors.length)],
     }));
 
     let width = 1;
     let height = 1;
+    let count = 0;
+    let pointer: { x: number; y: number } | undefined;
+    const trackPointer = (event: MouseEvent) => {
+      pointer = { x: event.clientX, y: event.clientY };
+    };
+    const clearPointer = () => { pointer = undefined; };
     let frame = 0;
     let previousTime: number | undefined;
 
@@ -27,13 +36,48 @@ export default function PortfolioBackground({ dark }: { dark: boolean }) {
         : Math.min((time - previousTime) / 1000, 0.05);
       previousTime = time;
       context.clearRect(0, 0, width, height);
-      context.fillStyle = "rgba(148, 172, 194, 0.45)";
-
-      for (const particle of particles) {
-        particle.y = (particle.y - particle.speed * elapsed / height + 1) % 1;
+      for (let i = 0; i < count; i++) {
+        const p = particles[i];
+        let dx = p.vx;
+        let dy = p.vy;
+        if (pointer) {
+          const x = p.x * width - pointer.x;
+          const y = p.y * height - pointer.y;
+          const distance = Math.hypot(x, y);
+          if (distance > 0 && distance < 155) {
+            const push = 72 * (1 - distance / 155) / distance;
+            dx += x * push;
+            dy += y * push;
+          }
+        }
+        p.x += dx * elapsed / width;
+        p.y += dy * elapsed / height;
+        if (p.x < 0 || p.x > 1) p.vx = p.x < 0 ? Math.abs(p.vx) : -Math.abs(p.vx);
+        if (p.y < 0 || p.y > 1) p.vy = p.y < 0 ? Math.abs(p.vy) : -Math.abs(p.vy);
+        p.x = Math.max(0, Math.min(1, p.x));
+        p.y = Math.max(0, Math.min(1, p.y));
+        const x = p.x * width;
+        const y = p.y * height;
+        context.fillStyle = p.color;
+        context.globalAlpha = 0.65;
         context.beginPath();
-        context.arc(particle.x * width, particle.y * height, particle.radius, 0, 2 * Math.PI);
+        context.arc(x, y, p.radius, 0, Math.PI * 2);
         context.fill();
+
+        context.strokeStyle = p.color;
+        context.lineWidth = 0.8;
+        for (let j = 0; j < i; j++) {
+          const other = particles[j];
+          const endX = other.x * width;
+          const endY = other.y * height;
+          const distance = Math.hypot(x - endX, y - endY);
+          if (distance >= 135) continue;
+          context.globalAlpha = 0.24 * (1 - distance / 135);
+          context.beginPath();
+          context.moveTo(x, y);
+          context.lineTo(endX, endY);
+          context.stroke();
+        }
       }
 
       if (!reducedMotion.matches) frame = window.requestAnimationFrame(draw);
@@ -44,6 +88,7 @@ export default function PortfolioBackground({ dark }: { dark: boolean }) {
       previousTime = undefined;
       width = Math.max(1, canvas.clientWidth);
       height = Math.max(1, canvas.clientHeight);
+      count = Math.max(28, Math.min(particles.length, Math.round(width / 19)));
       const scale = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * scale);
       canvas.height = Math.round(height * scale);
@@ -51,12 +96,16 @@ export default function PortfolioBackground({ dark }: { dark: boolean }) {
       draw(performance.now());
     };
 
+    window.addEventListener("mousemove", trackPointer);
+    document.documentElement.addEventListener("mouseleave", clearPointer);
     window.addEventListener("resize", restart);
     reducedMotion.addEventListener("change", restart);
     restart();
 
     return () => {
       window.cancelAnimationFrame(frame);
+      window.removeEventListener("mousemove", trackPointer);
+      document.documentElement.removeEventListener("mouseleave", clearPointer);
       window.removeEventListener("resize", restart);
       reducedMotion.removeEventListener("change", restart);
     };

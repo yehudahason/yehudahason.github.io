@@ -53,6 +53,7 @@ const skills = [
   "Figma",
   "Vps",
   "Linux",
+  "Codex",
 ];
 export default function App() {
   const [dark, setDark] = useState(() => {
@@ -115,22 +116,29 @@ export default function App() {
               portfolio
             </span>
           </a>
-          <nav
-            className={`nav-links ${mobileOpen ? "nav-open" : ""}`}
-            aria-label="Main navigation"
-          >
-            <a onClick={closeMobile} href="#home">
-              Home
-            </a>
-            <a onClick={closeMobile} href="#work">
-              Projects
-            </a>
-            <a onClick={closeMobile} href="#about">
-              About
-            </a>
-            <a onClick={closeMobile} href="#contact">
-              Contact
-            </a>
+          <nav aria-label="Main navigation">
+            <ul className={`nav-links ${mobileOpen ? "nav-open" : ""}`}>
+              <li>
+                <a onClick={closeMobile} href="#home">
+                  Home
+                </a>
+              </li>
+              <li>
+                <a onClick={closeMobile} href="#work">
+                  Projects
+                </a>
+              </li>
+              <li>
+                <a onClick={closeMobile} href="#about">
+                  About
+                </a>
+              </li>
+              <li>
+                <a onClick={closeMobile} href="#contact">
+                  Contact
+                </a>
+              </li>
+            </ul>
           </nav>
           <div className="nav-actions">
             <button

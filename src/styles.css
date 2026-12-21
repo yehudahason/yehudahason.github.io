@@ -1449,6 +1449,20 @@ h3,
   .project-art {
     height: 210px;
   }
+  .hero-social {
+    padding: 4px;
+  }
+  .hero-social-links {
+    gap: 4px;
+  }
+  .primary-btn {
+    white-space: nowrap;
+    padding: 8px;
+  }
+  .secondary-btn {
+    white-space: nowrap;
+    padding: 8px;
+  }
 }
 
 .portfolio-background {
@@ -1469,7 +1483,7 @@ h3,
 }
 
 .dark .portfolio-background::before {
-  background: #0f1418 url("./portfolio-background.png") center / cover no-repeat;
+  background: radial-gradient(ellipse at top left, #162631, transparent 60%), #0f1418;
 }
 
 :root:not(.dark) .portfolio-background::after {
@@ -1525,12 +1539,8 @@ h3,
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .portfolio-background::before {
-    animation: portfolio-background-drift 24s ease-in-out infinite alternate;
-  }
-
   :root:not(.dark) .portfolio-background::before {
-    animation-name: light-background-drift;
+    animation: light-background-drift 24s ease-in-out infinite alternate;
   }
 
   .portfolio-sun {
@@ -1563,14 +1573,5 @@ h3,
   }
   to {
     transform: scale(1.24) translate(8%, -7%);
-  }
-}
-
-@keyframes portfolio-background-drift {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.06) translate(-1%, 1%);
   }
 }

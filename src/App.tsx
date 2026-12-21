@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import PortfolioBackground from "./components/PortfolioBackground";
 import ProjectCard from "./components/ProjectCard";
 import {
@@ -7,20 +7,23 @@ import {
   ArrowUpRight,
   Check,
   Code2,
-  Github,
   Globe2,
   Layers3,
-  Linkedin,
-  Mail,
   Menu,
   Moon,
   Search,
   Sun,
   X,
 } from "lucide-react";
-import { projects, type Category, type Project } from "./projects";
+import { projects } from "./projects";
 import SocialHero from "./components/SocialHero";
 import WhatsApp from "./components/WhatsApp";
+import {
+  categoryLabels,
+  languageNames,
+  translations,
+  type Language,
+} from "./translations";
 
 const categories = [
   "All Projects",
@@ -56,6 +59,15 @@ const skills = [
   "Codex",
 ];
 export default function App() {
+  const [language, setLanguage] = useState<Language>(() => {
+    try {
+      return localStorage.getItem("portfolio-language") === "he" ? "he" : "en";
+    } catch {
+      return "en";
+    }
+  });
+  const copy = translations[language];
+  const nextLanguage = language === "en" ? "he" : "en";
   const [dark, setDark] = useState(() => {
     try {
       const saved = localStorage.getItem("portfolio-theme");
@@ -71,6 +83,17 @@ export default function App() {
   const [query, setQuery] = useState("");
   const [showAll, setShowAll] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  useLayoutEffect(() => {
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === "he" ? "rtl" : "ltr";
+    document.title = copy.pageTitle;
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", copy.pageDescription(projects.length));
+    try {
+      localStorage.setItem("portfolio-language", language);
+    } catch {}
+  }, [language, copy]);
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
     try {
@@ -82,7 +105,14 @@ export default function App() {
       projects.filter(
         (p) =>
           (category === "All Projects" || p.category === category) &&
-          `${p.title} ${p.description} ${p.stack.join(" ")}`
+          [
+            p.title,
+            p.description,
+            p.he.title,
+            p.he.description,
+            p.stack.join(" "),
+          ]
+            .join(" ")
             .toLowerCase()
             .includes(query.toLowerCase().trim()),
       ),
@@ -101,7 +131,7 @@ export default function App() {
   }
   return (
     <div className="site-shell">
-      <WhatsApp padding={2} />
+      <WhatsApp padding={2} language={language} />
       <PortfolioBackground dark={dark} />
       <header className="site-header">
         <div className="container nav-inner">
@@ -111,53 +141,59 @@ export default function App() {
             </span> */}
             <span className="brand-separator" />
             <span className="brand-label">
-              Yehuda Hason
+              {copy.name}
               <br />
-              portfolio
+              {copy.portfolio}
             </span>
           </a>
-          <nav aria-label="Main navigation">
+          <nav aria-label={copy.mainNav}>
             <ul className={`nav-links ${mobileOpen ? "nav-open" : ""}`}>
               <li>
                 <a onClick={closeMobile} href="#home">
-                  Home
+                  {copy.home}
                 </a>
               </li>
               <li>
                 <a onClick={closeMobile} href="#work">
-                  Projects
+                  {copy.projects}
                 </a>
               </li>
               <li>
                 <a onClick={closeMobile} href="#about">
-                  About
+                  {copy.about}
                 </a>
               </li>
               <li>
                 <a onClick={closeMobile} href="#contact">
-                  Contact
+                  {copy.contact}
                 </a>
               </li>
             </ul>
           </nav>
           <div className="nav-actions">
             <button
+              type="button"
+              className="language-toggle"
+              lang={nextLanguage}
+              onClick={() => setLanguage(nextLanguage)}
+            >
+              {languageNames[nextLanguage]}
+            </button>
+            <button
               className="theme-toggle"
               onClick={() => setDark((d) => !d)}
-              aria-label={
-                dark ? "Switch to light theme" : "Switch to dark theme"
-              }
-              title={dark ? "Light mode" : "Dark mode"}
+              aria-label={dark ? copy.switchToLight : copy.switchToDark}
+              title={dark ? copy.lightMode : copy.darkMode}
             >
               {dark ? <Sun size={18} /> : <Moon size={18} />}
             </button>
             <a href="#contact" className="nav-contact">
-              Let's talk <ArrowUpRight size={15} />
+              {copy.letsTalk} <ArrowUpRight size={15} />
             </a>
             <button
               className="menu-toggle"
               onClick={() => setMobileOpen((o) => !o)}
-              aria-label="Toggle menu"
+              aria-label={copy.toggleMenu}
               aria-expanded={mobileOpen}
             >
               {mobileOpen ? <X size={23} /> : <Menu size={23} />}
@@ -170,34 +206,34 @@ export default function App() {
         <section className="hero container">
           <div className="hero-copy">
             <div className="eyebrow">
-              <span className="status-dot" /> AVAILABLE FOR FREELANCE PROJECTS
+              <span className="status-dot" /> {copy.available}
             </div>
             <h1>
-              Building digital
+              {copy.heroStart}
               <br />
-              <span>experiences</span>
+              <span>{copy.heroAccent}</span>
               <br />
-              that matter<span className="period">.</span>
+              {copy.heroEnd}
+              <span className="period">.</span>
             </h1>
             <p className="hero-intro">
-              Hey, I'm <strong>Yehuda</strong> — a web developer turning complex
-              ideas into beautiful, high-performing websites and applications.
+              {copy.greeting} <strong>{copy.firstName}</strong> {copy.intro}
             </p>
             <div className="hero-buttons">
               <a href="#work" className="primary-btn">
-                Explore my work <ArrowUpRight size={18} />
+                {copy.explore} <ArrowUpRight size={18} />
               </a>
               <a href="#about" className="secondary-btn">
-                More about me <ArrowDown size={17} />
+                {copy.moreAbout} <ArrowDown size={17} />
               </a>
             </div>
-            <SocialHero />
+            <SocialHero language={language} />
           </div>
           <div className="hero-visual" aria-hidden="true">
             <div className="hero-orbit orbit-one" />
             <div className="hero-orbit orbit-two" />
             <div className="hero-glow" />
-            <div className="visual-card code-card">
+            <div className="visual-card code-card" dir="ltr">
               <div className="code-card-head">
                 <span className="code-dots">
                   <i />
@@ -212,13 +248,25 @@ export default function App() {
                   <em>const</em> developer = {"{"}
                 </div>
                 <div className="indent">
-                  name: <strong>'Yehuda Hason'</strong>,
+                  name:{" "}
+                  <strong>
+                    '<bdi>{copy.name}</bdi>'
+                  </strong>
+                  ,
                 </div>
                 <div className="indent">
-                  role: <strong>'Web Developer'</strong>,
+                  role:{" "}
+                  <strong>
+                    '<bdi>{copy.role}</bdi>'
+                  </strong>
+                  ,
                 </div>
                 <div className="indent">
-                  passion: <strong>'Building things'</strong>,
+                  passion:{" "}
+                  <strong>
+                    '<bdi>{copy.passion}</bdi>'
+                  </strong>
+                  ,
                 </div>
                 {/* <div className="indent">
                   projects: <b>40</b>,
@@ -228,7 +276,11 @@ export default function App() {
                 </div>
                 <div className="code-spacer" />
                 <div>
-                  <em>developer</em>.build(<strong>'awesome'</strong>);
+                  <em>developer</em>.build(
+                  <strong>
+                    '<bdi>{copy.awesome}</bdi>'
+                  </strong>
+                  );
                 </div>
               </div>
             </div>
@@ -246,8 +298,8 @@ export default function App() {
                 <Check size={18} />
               </span>
               <span>
-                <strong>100% responsive</strong>
-                <small>Every screen, every time</small>
+                <strong>{copy.responsive}</strong>
+                <small>{copy.everyScreen}</small>
               </span>
             </div>
           </div>
@@ -260,56 +312,57 @@ export default function App() {
             </div> */}
             <span className="stat-separator" />
             <div>
-              <strong>
+              <strong dir="ltr">
                 {skills.length}
                 <span>+</span>
               </strong>
-              <p>Technologies used</p>
+              <p>{copy.technologies}</p>
             </div>
             <span className="stat-separator" />
             <div>
-              <strong>
+              <strong dir="ltr">
                 100<span>%</span>
               </strong>
-              <p>Passion for the craft</p>
+              <p>{copy.craft}</p>
             </div>
             <span className="stat-separator" />
             <div>
               <strong>∞</strong>
-              <p>Ideas to bring to life</p>
+              <p>{copy.ideas}</p>
             </div>
           </div>
         </section>
 
         <section id="work" className="section work-section container">
           <div className="section-kicker">
-            <span>01 / SELECTED WORK</span>
+            <span>01 / {copy.selectedWork}</span>
             <span className="section-line" />
           </div>
           <div className="section-heading">
             <div>
               <h2>
-                My latest <span>projects.</span>
+                {copy.latestStart} <span>{copy.latestAccent}</span>
               </h2>
-              <p>
-                A collection of websites and web applications — each built with
-                care, precision, and purpose.
-              </p>
+              <p>{copy.workDescription}</p>
             </div>
             <div className="project-count">
               <Layers3 size={19} />
-              {projects.length} PROJECTS
+              {copy.projectCount(projects.length)}
             </div>
           </div>
           <div className="work-toolbar">
-            <div className="filters" role="group" aria-label="Project category">
+            <div
+              className="filters"
+              role="group"
+              aria-label={copy.projectCategory}
+            >
               {categories.map((c) => (
                 <button
                   className={category === c ? "active" : ""}
                   onClick={() => selectCategory(c)}
                   key={c}
                 >
-                  {c}
+                  {categoryLabels[language][c]}
                 </button>
               ))}
             </div>
@@ -317,8 +370,9 @@ export default function App() {
               <Search size={17} />
               <input
                 type="search"
-                placeholder="Search projects..."
-                aria-label="Search projects"
+                dir={query ? "auto" : undefined}
+                placeholder={copy.searchPlaceholder}
+                aria-label={copy.searchProjects}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
               />
@@ -327,20 +381,19 @@ export default function App() {
           {displayed.length ? (
             <div className="projects-grid">
               {displayed.map((p) => (
-                <ProjectCard key={p.id} project={p} />
+                <ProjectCard key={p.id} project={p} language={language} />
               ))}
             </div>
           ) : (
-            <div className="empty-state">
-              No projects found. Try another keyword or category.
-            </div>
+            <div className="empty-state">{copy.noProjects}</div>
           )}
           {!showAll &&
             category === "All Projects" &&
             !query &&
             filtered.length > 6 && (
               <button className="view-all" onClick={() => setShowAll(true)}>
-                View all {projects.length} projects <ArrowRight size={19} />
+                {copy.viewAll(projects.length)}{" "}
+                <ArrowRight className="directional-icon" size={19} />
               </button>
             )}
           {showAll && category === "All Projects" && !query && (
@@ -353,7 +406,7 @@ export default function App() {
                   ?.scrollIntoView({ behavior: "smooth" });
               }}
             >
-              Show less <ArrowDown className="rotate-180" size={18} />
+              {copy.showLess} <ArrowDown className="rotate-180" size={18} />
             </button>
           )}
         </section>
@@ -361,35 +414,29 @@ export default function App() {
         <section id="about" className="about-section">
           <div className="container">
             <div className="section-kicker">
-              <span>02 / ABOUT ME</span>
+              <span>02 / {copy.aboutMe}</span>
               <span className="section-line" />
             </div>
             <div className="about-grid">
               <div>
                 <h2>
-                  Code is my craft.
+                  {copy.aboutTitle}
                   <br />
-                  <span>Creativity is my fuel.</span>
+                  <span>{copy.aboutAccent}</span>
                 </h2>
-                <div className="about-decoration">
+                <div className="about-decoration" dir="ltr">
                   <span>&lt;/&gt;</span>
                 </div>
               </div>
               <div className="about-copy">
-                <p>
-                  I'm a passionate web developer who loves creating fast,
-                  accessible and visually engaging digital experiences. From
-                  clean frontends to powerful backend systems, I enjoy every
-                  part of bringing a product to life.
-                </p>
-                <p>
-                  I focus on writing maintainable code, thoughtful UI design,
-                  and building experiences that work seamlessly across devices.
-                </p>
-                <h3>MY TOOLBOX</h3>
+                <p>{copy.aboutFirst}</p>
+                <p>{copy.aboutSecond}</p>
+                <h3>{copy.toolbox}</h3>
                 <div className="skills">
                   {skills.map((skill) => (
-                    <span key={skill}>{skill}</span>
+                    <span key={skill} dir="ltr">
+                      {skill}
+                    </span>
                   ))}
                 </div>
               </div>
@@ -400,22 +447,20 @@ export default function App() {
         <section id="contact" className="contact-section container">
           <div className="contact-panel">
             <div className="contact-glow" />
-            <div className="section-kicker">03 / GET IN TOUCH</div>
+            <div className="section-kicker">03 / {copy.getInTouch}</div>
             <h2>
-              Have a project
+              {copy.contactStart}
               <br />
-              in <em>mind?</em>
+              {copy.contactMiddle && `${copy.contactMiddle} `}
+              <em>{copy.contactAccent}</em>
             </h2>
-            <p>
-              Let's turn your next big idea into something exceptional. I'm
-              always open to discussing new projects and opportunities.
-            </p>
+            <p>{copy.contactDescription}</p>
             <a href={`mailto:${social.email}`} className="primary-btn">
-              Email me <ArrowUpRight size={19} />
+              {copy.emailMe} <ArrowUpRight size={19} />
             </a>
             <div className="contact-bottom">
-              <span>HAVE AN IDEA? LET'S MAKE IT REAL.</span>
-              <SocialHero />
+              <span>{copy.contactTagline}</span>
+              <SocialHero language={language} />
             </div>
           </div>
         </section>
@@ -425,11 +470,14 @@ export default function App() {
           {/* <span>
             Y<span>.</span>
           </span> */}
-          <small>Designed & developed with care.</small>
+          <small>{copy.designed}</small>
         </div>
-        <p>© {new Date().getFullYear()} Yehuda Hason. All rights reserved.</p>
+        <p>
+          <bdi dir="ltr">© {new Date().getFullYear()}</bdi> {copy.name}.{" "}
+          {copy.rightsReserved}
+        </p>
         <div className="footer-links">
-          <a href="#home">Back to top ↑</a>
+          <a href="#home">{copy.backToTop}</a>
         </div>
       </footer>
     </div>

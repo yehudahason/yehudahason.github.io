@@ -9,6 +9,7 @@ export type Project = {
   title: string;
   category: Category;
   description: string;
+  he: { title: string; description: string };
   stack: string[];
   url: string;
   featured?: boolean;
@@ -22,6 +23,10 @@ export const projects: Project[] = [
     title: "pitron-halomot.org",
     category: "Full Stack",
     description: "pitron-halomot.org website",
+    he: {
+      title: "pitron-halomot.org",
+      description: "האתר pitron-halomot.org",
+    },
     stack: ["React"],
     color: "cyan",
     url: "https://pitron-halomot.org/",
@@ -33,6 +38,10 @@ export const projects: Project[] = [
     title: "Tic-Tac-Toe",
     category: "Web App",
     description: "Tic-Tac-Toe Game",
+    he: {
+      title: "איקס עיגול",
+      description: "משחק איקס עיגול",
+    },
     stack: ["React"],
     color: "cyan",
     url: "https://yehudahason.github.io/Tic-Tac-Toe/",
@@ -44,6 +53,10 @@ export const projects: Project[] = [
     title: "Go Pong",
     category: "Full Stack",
     description: "Ping Pong Game",
+    he: {
+      title: "Go Pong",
+      description: "משחק פינג פונג",
+    },
     stack: ["Go", "HTML", "CSS", "JS"],
     color: "cyan",
     url: "https://gopong.pitron-halomot.org/",
@@ -55,6 +68,10 @@ export const projects: Project[] = [
     title: "FX Checker",
     category: "Web App",
     description: "Foreign exchange currency converter",
+    he: {
+      title: "FX Checker",
+      description: "ממיר מטבעות",
+    },
     stack: ["Next.js"],
     color: "cyan",
     url: "https://foreign-exchange-currency-yehudahason.vercel.app/",
@@ -66,6 +83,10 @@ export const projects: Project[] = [
     title: "Weather app",
     category: "Web App",
     description: "Weather app",
+    he: {
+      title: "אפליקציית מזג אוויר",
+      description: "אפליקציה להצגת תחזית מזג האוויר",
+    },
     stack: ["Next.js"],
     color: "cyan",
     url: "https://weather-app-yehudahason.vercel.app/",
@@ -77,6 +98,10 @@ export const projects: Project[] = [
     title: "Launch count down timer",
     category: "Web App",
     description: "Launch count down timer",
+    he: {
+      title: "טיימר ספירה לאחור להשקה",
+      description: "טיימר שסופר לאחור עד ההשקה",
+    },
     stack: ["React"],
     color: "cyan",
     url: "https://yehudahason.github.io/Launch-countdown-timer/",
@@ -88,6 +113,10 @@ export const projects: Project[] = [
     title: "Countries api",
     category: "Web App",
     description: "rest-countries-api",
+    he: {
+      title: "ממשק API למדינות",
+      description: "אפליקציה להצגת מידע על מדינות באמצעות REST Countries API",
+    },
     stack: ["React"],
     color: "cyan",
     url: "https://yehudahason.github.io/rest-countries-api/",
@@ -99,6 +128,10 @@ export const projects: Project[] = [
     title: "Conference ticket",
     category: "Web App",
     description: "conference-ticket-generator",
+    he: {
+      title: "כרטיס לכנס",
+      description: "מחולל כרטיסים לכנסים",
+    },
     stack: ["React"],
     color: "cyan",
     url: "https://yehudahason.github.io/conference-ticket-generator/",
@@ -110,6 +143,10 @@ export const projects: Project[] = [
     title: "Pomodoro",
     category: "Web App",
     description: "Pomodoro-app",
+    he: {
+      title: "פומודורו",
+      description: "טיימר לניהול זמן בשיטת פומודורו",
+    },
     stack: ["React"],
     color: "cyan",
     url: "https://yehudahason.github.io/Pomodoro-app/",
@@ -121,6 +158,10 @@ export const projects: Project[] = [
     title: "Recipe-finder",
     category: "Frontend",
     description: "Recipe-finder-website",
+    he: {
+      title: "חיפוש מתכונים",
+      description: "אתר לחיפוש מתכונים",
+    },
     stack: ["React"],
     color: "cyan",
     url: "https://yehudahason.github.io/Recipe-finder-website/",
@@ -132,6 +173,10 @@ export const projects: Project[] = [
     title: "Photosnap-website",
     category: "Frontend",
     description: "Photosnap-website",
+    he: {
+      title: "Photosnap",
+      description: "אתר Photosnap לשיתוף צילומים",
+    },
     stack: ["React"],
     color: "cyan",
     url: "https://yehudahason.github.io/Photosnap-website/",
@@ -143,6 +188,10 @@ export const projects: Project[] = [
     title: "Github user search",
     category: "Web App",
     description: "Github user search app",
+    he: {
+      title: "חיפוש משתמשים ב־GitHub",
+      description: "אפליקציה לחיפוש משתמשים ב־GitHub",
+    },
     stack: ["React"],
     color: "cyan",
     url: "https://yehudahason.github.io/github-user-search-app/",
@@ -154,6 +203,10 @@ export const projects: Project[] = [
     title: "art-gallery",
     category: "Frontend",
     description: " art-gallery-website",
+    he: {
+      title: "גלריית אמנות",
+      description: "אתר לגלריית אמנות",
+    },
     stack: ["HTML", "CSS", "JS"],
     color: "cyan",
     url: "https://yehudahason.github.io/art-gallery-website/",
@@ -165,6 +218,10 @@ export const projects: Project[] = [
     title: "Pod request access",
     category: "Frontend",
     description: "pod-request-access-landing-page",
+    he: {
+      title: "בקשת גישה ל־Pod",
+      description: "דף נחיתה לבקשת גישה ל־Pod",
+    },
     stack: ["HTML", "CSS", "JS"],
     color: "cyan",
     url: "https://yehudahason.github.io/pod-request-access-landing-page/",
@@ -176,6 +233,10 @@ export const projects: Project[] = [
     title: "Browser extensions manager",
     category: "Frontend",
     description: "Browser-extensions-manager-ui",
+    he: {
+      title: "מנהל תוספים לדפדפן",
+      description: "ממשק לניהול תוספי דפדפן",
+    },
     stack: ["React"],
     color: "cyan",
     url: "https://yehudahason.github.io/Browser-extensions-manager-ui/",
@@ -187,6 +248,10 @@ export const projects: Project[] = [
     title: "Clipboard landing page",
     category: "Landing Page",
     description: "clipboard-landing-page",
+    he: {
+      title: "Clipboard",
+      description: "דף נחיתה ל־Clipboard",
+    },
     stack: ["HTML", "CSS"],
     color: "cyan",
     url: "https://yehudahason.github.io/clipboard-landing-page/",
@@ -198,6 +263,10 @@ export const projects: Project[] = [
     title: "News homepage",
     category: "Frontend",
     description: "News-homepage",
+    he: {
+      title: "דף בית לחדשות",
+      description: "דף בית לאתר חדשות",
+    },
     stack: ["HTML", "CSS", "JS"],
     color: "cyan",
     url: "https://yehudahason.github.io/News-homepage/",
@@ -209,6 +278,10 @@ export const projects: Project[] = [
     title: "Digital bank",
     category: "Landing Page",
     description: "Digital-bank-landing-page",
+    he: {
+      title: "בנק דיגיטלי",
+      description: "דף נחיתה לבנק דיגיטלי",
+    },
     stack: ["HTML", "CSS", "JS"],
     color: "cyan",
     url: "https://yehudahason.github.io/Digital-bank-landing-page/",
@@ -220,6 +293,10 @@ export const projects: Project[] = [
     title: "Quiz app",
     category: "Web App",
     description: "quiz-app",
+    he: {
+      title: "אפליקציית חידונים",
+      description: "אפליקציה לפתרון חידונים",
+    },
     stack: ["React"],
     color: "cyan",
     url: "https://yehudahason.github.io/quiz-app/",
@@ -231,6 +308,10 @@ export const projects: Project[] = [
     title: "Todo app",
     category: "Web App",
     description: "Todo app",
+    he: {
+      title: "אפליקציית משימות",
+      description: "אפליקציה לניהול רשימת משימות",
+    },
     stack: ["React"],
     color: "cyan",
     url: "https://yehudahason.github.io/Todo-app/",
@@ -242,6 +323,10 @@ export const projects: Project[] = [
     title: " Tech book club",
     category: "Landing Page",
     description: " Tech-book-club-landing-page",
+    he: {
+      title: "מועדון ספרי טכנולוגיה",
+      description: "דף נחיתה למועדון ספרי טכנולוגיה",
+    },
     stack: ["HTML", "CSS"],
     color: "cyan",
     url: "https://yehudahason.github.io/Tech-book-club-landing-page/",
@@ -253,6 +338,10 @@ export const projects: Project[] = [
     title: "FAQs",
     category: "Frontend",
     description: "faq-accordion",
+    he: {
+      title: "שאלות נפוצות",
+      description: "רשימת שאלות נפוצות עם תשובות נפתחות",
+    },
     stack: ["HTML", "CSS", "JS"],
     color: "cyan",
     url: "https://yehudahason.github.io/faq-accordion/",
@@ -264,6 +353,10 @@ export const projects: Project[] = [
     title: "Testimonials-grid-section",
     category: "Frontend",
     description: "Testimonials-grid-section",
+    he: {
+      title: "המלצות לקוחות",
+      description: "תצוגת המלצות לקוחות ברשת כרטיסים",
+    },
     stack: ["HTML", "CSS"],
     color: "cyan",
     url: "https://yehudahason.github.io/Testimonials-grid-section/",
@@ -275,6 +368,10 @@ export const projects: Project[] = [
     title: "News Letters Sign up",
     category: "Frontend",
     description: "newsletter-sign-up-with-success-message",
+    he: {
+      title: "הרשמה לניוזלטר",
+      description: "טופס הרשמה לניוזלטר עם הודעת אישור",
+    },
     stack: ["HTML", "CSS"],
     color: "cyan",
     url: "https://yehudahason.github.io/newsletter-sign-up-with-success-message/",
@@ -286,6 +383,10 @@ export const projects: Project[] = [
     title: "Tip calculator",
     category: "Web App",
     description: "tip-calculator-app",
+    he: {
+      title: "מחשבון טיפ",
+      description: "אפליקציה לחישוב טיפ",
+    },
     stack: ["HTML", "CSS", "JS"],
     color: "cyan",
     url: "https://yehudahason.github.io/tip-calculator-app/",
@@ -297,6 +398,10 @@ export const projects: Project[] = [
     title: "Password generator",
     category: "Web App",
     description: "password-generator-app",
+    he: {
+      title: "מחולל סיסמאות",
+      description: "אפליקציה ליצירת סיסמאות",
+    },
     stack: ["HTML", "CSS", "JS"],
     color: "cyan",
     url: "https://yehudahason.github.io/password-generator-app/",
@@ -309,6 +414,10 @@ export const projects: Project[] = [
     title: "Meet",
     category: "Landing Page",
     description: "Meet-landing-page",
+    he: {
+      title: "Meet",
+      description: "דף נחיתה ל־Meet",
+    },
     stack: ["HTML", "CSS"],
     color: "cyan",
     url: "https://yehudahason.github.io/Meet-landing-page/",
@@ -320,6 +429,10 @@ export const projects: Project[] = [
     title: "Recipe page",
     category: "Frontend",
     description: "recipe-page",
+    he: {
+      title: "עמוד מתכון",
+      description: "עמוד המציג מתכון",
+    },
     stack: ["HTML", "CSS"],
     color: "cyan",
     url: "https://yehudahason.github.io/recipe-page/",
@@ -331,6 +444,10 @@ export const projects: Project[] = [
     title: "Interactive pricing",
     category: "Frontend",
     description: "Interactive-pricing-component",
+    he: {
+      title: "תמחור אינטראקטיבי",
+      description: "רכיב תמחור אינטראקטיבי",
+    },
     stack: ["React"],
     color: "cyan",
     url: "https://yehudahason.github.io/Interactive-pricing-component/",
@@ -342,6 +459,10 @@ export const projects: Project[] = [
     title: "Let's Go!",
     category: "Full Stack",
     description: 'Final Project of \"Let\'s Go!\" by Alex Edwards.',
+    he: {
+      title: "Let's Go!",
+      description: "פרויקט הגמר של הספר Let's Go! מאת אלכס אדוארדס.",
+    },
     stack: ["Go", "MySql"],
     color: "cyan",
     url: "https://lets.pitron-halomot.org/",
@@ -353,6 +474,10 @@ export const projects: Project[] = [
     title: "Mortgage Calculator",
     category: "Web App",
     description: "Mortgage-Calculator",
+    he: {
+      title: "מחשבון משכנתא",
+      description: "מחשבון לחישוב תשלומי משכנתא",
+    },
     stack: ["React"],
     color: "cyan",
     url: "https://yehudahason.github.io/Mortgage-Calculator/",

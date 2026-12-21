@@ -93,7 +93,7 @@ h3,
 
 .whatsapp-tooltip {
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
   bottom: calc(100% + 8px);
   visibility: hidden;
   padding: 5px 8px;
@@ -165,8 +165,8 @@ h3,
   display: flex;
   align-items: center;
   gap: 38px;
-  margin-left: auto;
-  margin-right: 35px;
+  margin-inline-start: auto;
+  margin-inline-end: 35px;
 }
 
 .nav-links a {
@@ -188,6 +188,7 @@ h3,
 }
 
 .theme-toggle,
+.language-toggle,
 .menu-toggle {
   display: grid;
   place-items: center;
@@ -197,6 +198,14 @@ h3,
   border-radius: 11px;
   background: var(--surface);
   color: var(--text);
+}
+
+.language-toggle {
+  width: auto;
+  min-width: 42px;
+  padding-inline: 10px;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .nav-contact {
@@ -347,7 +356,7 @@ h3,
   color: var(--muted);
   font-size: 10.89px;
   letter-spacing: 2.42px;
-  margin-right: 8.47px;
+  margin-inline-end: 8.47px;
   white-space: nowrap;
 }
 
@@ -531,12 +540,12 @@ h3,
 
 .top-chip {
   top: 24px;
-  right: 0;
+  inset-inline-end: 0;
 }
 
 .bottom-chip {
   bottom: 34px;
-  left: -15px;
+  inset-inline-start: -15px;
 }
 
 .stats-wrap {
@@ -558,6 +567,7 @@ h3,
 }
 
 .stats strong {
+  unicode-bidi: isolate;
   font-size: 34px;
   letter-spacing: -1px;
   color: var(--heading);
@@ -878,7 +888,7 @@ h3,
 
 .project-number {
   position: absolute;
-  left: 14px;
+  inset-inline-start: 14px;
   top: 14px;
   font: 700 9px monospace;
   color: #fff;
@@ -887,7 +897,7 @@ h3,
 
 .project-open {
   position: absolute;
-  right: 13px;
+  inset-inline-end: 13px;
   top: 12px;
   width: 32px;
   height: 32px;
@@ -1073,7 +1083,7 @@ h3,
   border-radius: 50%;
   background: #586f8540;
   filter: blur(90px);
-  right: -140px;
+  inset-inline-end: -140px;
   top: -230px;
   pointer-events: none;
 }
@@ -1213,7 +1223,7 @@ h3,
 @media (max-width: 1000px) {
   .nav-links {
     gap: 22px;
-    margin-right: 10px;
+    margin-inline-end: 10px;
   }
 
   .hero {
@@ -1318,11 +1328,11 @@ h3,
   }
 
   .float-chip.top-chip {
-    right: -10px;
+    inset-inline-end: -10px;
   }
 
   .float-chip.bottom-chip {
-    left: -10px;
+    inset-inline-start: -10px;
   }
 
   .stats {
@@ -1506,7 +1516,7 @@ h3,
 .portfolio-sun {
   position: absolute;
   top: clamp(105px, 18vh, 180px);
-  left: clamp(12px, 8vw, 130px);
+  inset-inline-start: clamp(12px, 8vw, 130px);
   width: clamp(96px, 17vw, 230px);
   aspect-ratio: 1;
   border-radius: 50%;
@@ -1574,4 +1584,13 @@ h3,
   to {
     transform: scale(1.24) translate(8%, -7%);
   }
+}
+
+:root[dir="rtl"] :is(.lucide-arrow-up-right, .directional-icon) {
+  transform: scaleX(-1);
+}
+
+:root[lang="he"] :is(h1, h2, h3, .brand-label, .eyebrow, .section-kicker,
+  .hero-social > span, .project-count, .project-number, .contact-bottom) {
+  letter-spacing: normal;
 }

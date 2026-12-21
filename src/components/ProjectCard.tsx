@@ -1,7 +1,16 @@
 import type { Project } from "../projects";
 import { ArrowUpRight } from "lucide-react";
+import { categoryLabels, translations, type Language } from "../translations";
 
-export default function ProjectCard({ project }: { project: Project }) {
+export default function ProjectCard({
+  project,
+  language,
+}: {
+  project: Project;
+  language: Language;
+}) {
+  const { title, description } = language === "he" ? project.he : project;
+  const copy = translations[language];
   const baseUrl = (import.meta as ImportMeta & { env: { BASE_URL: string } })
     .env.BASE_URL;
   return (
@@ -10,7 +19,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         {project.image ? (
           <img
             src={`${baseUrl}${project.image}`}
-            alt={`${project.title} website preview`}
+            alt={copy.preview(title)}
             className="project-image"
             loading="lazy"
           />
@@ -54,7 +63,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         )}
 
         <span className="project-number">
-          PROJECT / {String(project.id).padStart(2, "0")}
+          {copy.project} / {String(project.id).padStart(2, "0")}
         </span>
 
         <a
@@ -62,7 +71,7 @@ export default function ProjectCard({ project }: { project: Project }) {
           target="_blank"
           rel="noopener noreferrer"
           className="project-open"
-          aria-label={`Open ${project.title}`}
+          aria-label={copy.openProject(title)}
         >
           <ArrowUpRight size={19} />
         </a>
@@ -70,26 +79,28 @@ export default function ProjectCard({ project }: { project: Project }) {
 
       <div className="project-details">
         <div className="project-meta">
-          <span>{project.category}</span>
+          <span>{categoryLabels[language][project.category]}</span>
           <span className="meta-divider">·</span>
-          <span>{project.stack.join(" / ")}</span>
+          <span dir="ltr">{project.stack.join(" / ")}</span>
         </div>
 
         <div className="project-title-row">
-          <h3>{project.title}</h3>
+          <h3>
+            <bdi>{title}</bdi>
+          </h3>
 
           <a
             href={project.url}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Visit ${project.title}`}
+            aria-label={copy.visitProject(title)}
             className="title-arrow"
           >
             <ArrowUpRight size={19} />
           </a>
         </div>
 
-        <p>{project.description}</p>
+        <p>{description}</p>
       </div>
     </article>
   );

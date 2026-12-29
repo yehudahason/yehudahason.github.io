@@ -36,6 +36,8 @@ const en = {
   darkMode: "Dark mode",
   switchToLight: "Switch to light theme",
   switchToDark: "Switch to dark theme",
+  switchLanguage: (name: string) => `Switch language to ${name}`,
+  skipToContent: "Skip to main content",
   toggleMenu: "Toggle menu",
   letsTalk: "Let's talk",
   available: "AVAILABLE FOR FREELANCE PROJECTS",
@@ -66,12 +68,13 @@ const en = {
   searchPlaceholder: "Search projects...",
   searchProjects: "Search projects",
   noProjects: "No projects found. Try another keyword or category.",
+  resultsCount: (count: number) =>
+    count === 1 ? "1 project shown." : `${count} projects shown.`,
   viewAll: (count: number) => `View all ${count} projects`,
   showLess: "Show less",
   project: "PROJECT",
   preview: (title: string) => `${title} website preview`,
-  openProject: (title: string) => `Open ${title}`,
-  visitProject: (title: string) => `Visit ${title}`,
+  opensNewTab: "(opens in a new tab)",
   aboutMe: "ABOUT ME",
   aboutTitle: "Code is my craft.",
   aboutAccent: "Creativity is my fuel.",
@@ -93,7 +96,7 @@ const en = {
   openWhatsApp: "Open WhatsApp",
   designed: "Designed & developed with care.",
   rightsReserved: "All rights reserved.",
-  backToTop: "Back to top ↑",
+  backToTop: "Back to top",
 };
 
 const he: typeof en = {
@@ -111,6 +114,8 @@ const he: typeof en = {
   darkMode: "מצב כהה",
   switchToLight: "מעבר למצב בהיר",
   switchToDark: "מעבר למצב כהה",
+  switchLanguage: (name) => `החלפת שפה ל־${name}`,
+  skipToContent: "דלג לתוכן הראשי",
   toggleMenu: "פתיחה או סגירה של התפריט",
   letsTalk: "בואו נדבר",
   available: "זמין לפרויקטים כפרילנסר",
@@ -139,12 +144,13 @@ const he: typeof en = {
   searchPlaceholder: "חיפוש פרויקטים...",
   searchProjects: "חיפוש פרויקטים",
   noProjects: "לא נמצאו פרויקטים. נסו מילת חיפוש או קטגוריה אחרת.",
+  resultsCount: (count) =>
+    count === 1 ? "מוצג פרויקט אחד." : `מוצגים ${count} פרויקטים.`,
   viewAll: (count) => `לכל ${count} הפרויקטים`,
   showLess: "להציג פחות",
   project: "פרויקט",
   preview: (title) => `תצוגה מקדימה של ${title}`,
-  openProject: (title) => `פתיחת הפרויקט ${title}`,
-  visitProject: (title) => `מעבר לפרויקט ${title}`,
+  opensNewTab: "(נפתח בלשונית חדשה)",
   aboutMe: "קצת עליי",
   aboutTitle: "קוד הוא המקצוע שלי.",
   aboutAccent: "היצירתיות מניעה אותי.",
@@ -166,7 +172,7 @@ const he: typeof en = {
   openWhatsApp: "פתיחת וואטסאפ",
   designed: "",
   rightsReserved: "כל הזכויות שמורות.",
-  backToTop: "חזרה למעלה ↑",
+  backToTop: "חזרה למעלה",
 };
 
 export const translations = { en, he };

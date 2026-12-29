@@ -1,18 +1,20 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 :root {
+  color-scheme: light;
   font-family: "DM Sans", sans-serif;
   color: #20273a;
   background: #f9fafc;
-  scroll-behavior: smooth;
   --bg: #f9fafc;
   --surface: #fff;
   --text: #20273a;
-  --muted: #69748a;
+  --muted: #4b5569;
   --border: #e7eaf1;
+  --control-border: #768196;
   --soft: #f1f3f8;
   --accent: #435568;
   --heading: #141b2e;
+  --focus-ring: #2563eb;
   --shadow: 0 18px 65px #24305a0c;
 }
 
@@ -23,9 +25,11 @@
   --text: #e4e8f5;
   --muted: #98a3b9;
   --border: #273044;
+  --control-border: #687792;
   --soft: #161f32;
-  --accent: #8294a7;
+  --accent: #95a9be;
   --heading: #f8f9ff;
+  --focus-ring: #7dd3fc;
   --shadow: 0 18px 65px #0003;
 }
 
@@ -82,13 +86,38 @@ h3,
   padding-right: 30px;
 }
 
+:is(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  inset-inline-start: 12px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: var(--heading);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 700;
+  transform: translateY(-200%);
+  transition: transform 0.15s;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
 .site-shell {
-  overflow: hidden;
+  overflow-x: clip;
   isolation: isolate;
 }
 
 .whatsapp-link {
   z-index: 40;
+  color: #0f1f16;
 }
 
 .whatsapp-tooltip {
@@ -105,8 +134,8 @@ h3,
   pointer-events: none;
 }
 
-.whatsapp-link:hover .whatsapp-tooltip,
-.whatsapp-link:focus-visible .whatsapp-tooltip {
+.whatsapp-link:hover:not(.tooltip-dismissed) .whatsapp-tooltip,
+.whatsapp-link:focus-visible:not(.tooltip-dismissed) .whatsapp-tooltip {
   visibility: visible;
 }
 
@@ -153,7 +182,7 @@ h3,
 }
 
 .brand-label {
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.45;
   text-transform: uppercase;
   letter-spacing: 2px;
@@ -194,7 +223,7 @@ h3,
   place-items: center;
   width: 42px;
   height: 42px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--control-border);
   border-radius: 11px;
   background: var(--surface);
   color: var(--text);
@@ -237,7 +266,7 @@ h3,
 .eyebrow,
 .section-kicker,
 .hero-social > span {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 2px;
   font-weight: 800;
   color: var(--accent);
@@ -354,8 +383,8 @@ h3,
 
 .hero-social > span {
   color: var(--muted);
-  font-size: 10.89px;
-  letter-spacing: 2.42px;
+  font-size: 11px;
+  letter-spacing: 2.2px;
   margin-inline-end: 8.47px;
   white-space: nowrap;
 }
@@ -369,12 +398,12 @@ h3,
 .hero-social .whatsapp-link {
   padding: 5px;
   border-radius: 50%;
-  color: #121221;
+  color: #0f1f16;
 }
 :root.dark .hero-social .whatsapp-link {
   padding: 5px;
   border-radius: 50%;
-  color: #f1f1f1;
+  color: #0f1f16;
 }
 .hero-social a:hover {
   color: #112222;
@@ -638,7 +667,7 @@ h3,
   gap: 10px;
   white-space: nowrap;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 1px;
 }
@@ -665,15 +694,15 @@ h3,
   border: 1px solid transparent;
   border-radius: 8px;
   padding: 10px 12px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   white-space: nowrap;
 }
 
 .filters button.active {
   color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
-  border-color: color-mix(in srgb, var(--accent) 20%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  border-color: var(--control-border);
 }
 
 .filters button:hover {
@@ -684,12 +713,17 @@ h3,
   display: flex;
   align-items: center;
   gap: 9px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--control-border);
   background: var(--surface);
   color: var(--muted);
   padding: 10px 12px;
   border-radius: 8px;
   min-width: 185px;
+}
+
+.search-box:focus-within {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .search-box input {
@@ -698,7 +732,11 @@ h3,
   border: 0;
   background: transparent;
   color: var(--text);
-  font-size: 11px;
+  font-size: 13px;
+}
+
+.search-box input:focus-visible {
+  outline: 0;
 }
 
 .search-box input::placeholder {
@@ -712,7 +750,14 @@ h3,
 }
 
 .project-card {
+  position: relative;
   min-width: 0;
+  border-radius: 12px;
+}
+
+.project-card:has(.project-title-link:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 6px;
 }
 
 .project-art {
@@ -888,11 +933,16 @@ h3,
 
 .project-number {
   position: absolute;
-  inset-inline-start: 14px;
-  top: 14px;
-  font: 700 9px monospace;
+  inset-inline-start: 12px;
+  top: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(9, 14, 27, 0.78);
+  backdrop-filter: blur(6px);
+  border: 1px solid #ffffff30;
+  font: 700 11px monospace;
   color: #fff;
-  letter-spacing: 1px;
+  letter-spacing: 0.8px;
 }
 
 .project-open {
@@ -920,7 +970,7 @@ h3,
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -948,17 +998,32 @@ h3,
   color: var(--heading);
 }
 
+.project-title-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 12px;
+}
+
+.project-title-link:focus-visible {
+  outline: 0;
+}
+
 .title-arrow {
+  display: inline-grid;
+  place-items: center;
   color: var(--muted);
   transition: color 0.2s;
 }
 
-.title-arrow:hover {
+.project-card:hover .title-arrow,
+.project-card:focus-within .title-arrow {
   color: var(--accent);
 }
 
 .project-details p {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.8;
   color: var(--muted);
   max-width: 340px;
@@ -968,13 +1033,13 @@ h3,
   display: flex;
   align-items: center;
   gap: 13px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--control-border);
   background: var(--surface);
   color: var(--heading);
   border-radius: 10px;
   padding: 16px 22px;
   margin: 56px auto 0;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
 }
 
@@ -1053,7 +1118,7 @@ h3,
   background: var(--soft);
   color: var(--text);
   border-radius: 7px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -1109,7 +1174,7 @@ h3,
 }
 
 .contact-panel h2 em {
-  color: #698197;
+  color: #4b647b;
   font-style: normal;
 }
 
@@ -1141,8 +1206,8 @@ h3,
   margin-top: 24px;
   padding-top: 24px;
   color: #2d2f39;
-  font-size: 9px;
-  letter-spacing: 1.7px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
   font-weight: 800;
 }
 
@@ -1160,6 +1225,7 @@ h3,
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+  padding-bottom: 16px;
   border-top: 1px solid var(--border);
 }
 
@@ -1180,7 +1246,7 @@ h3,
 .footer-brand small,
 .footer p {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .footer p {
@@ -1191,7 +1257,7 @@ h3,
   display: flex;
   gap: 19px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -1209,7 +1275,8 @@ h3,
   transition: transform 0.5s ease;
 }
 
-.project-card:hover .project-image {
+.project-card:hover .project-image,
+.project-card:focus-within .project-image {
   transform: scale(1.06);
 }
 
@@ -1408,9 +1475,13 @@ h3,
     padding: 60px 22px 25px;
   }
 
+  .search-box input {
+    font-size: 16px;
+  }
+
   .footer {
     padding-top: 25px;
-    padding-bottom: 25px;
+    padding-bottom: 92px;
     flex-direction: column;
     align-items: flex-start;
     gap: 14px;
@@ -1549,6 +1620,10 @@ h3,
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  :root {
+    scroll-behavior: smooth;
+  }
+
   :root:not(.dark) .portfolio-background::before {
     animation: light-background-drift 24s ease-in-out infinite alternate;
   }
@@ -1559,6 +1634,23 @@ h3,
 
   .portfolio-sun::before {
     animation: portfolio-sun-rays 36s linear infinite;
+  }
+
+  :root[lang="he"]:not(.dark) .portfolio-sun::before {
+    animation-direction: reverse;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .nav-links a,
+  .footer-links a,
+  .primary-btn,
+  .browser-shell,
+  .title-arrow,
+  .project-image,
+  .skip-link {
+    transition: none;
   }
 }
 

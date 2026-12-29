@@ -14,9 +14,12 @@ const SocialHero = ({ language }: { language: Language }) => {
             href={social.github}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="GitHub"
           >
-            <Github size={21.78} />
+            <Github size={21.78} aria-hidden="true" />
+            <span className="sr-only" lang="en">
+              GitHub
+            </span>
+            <span className="sr-only"> {copy.opensNewTab}</span>
           </a>
         </li>
         <li>
@@ -24,14 +27,17 @@ const SocialHero = ({ language }: { language: Language }) => {
             href={social.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="LinkedIn"
           >
-            <Linkedin size={21.78} />
+            <Linkedin size={21.78} aria-hidden="true" />
+            <span className="sr-only" lang="en">
+              LinkedIn
+            </span>
+            <span className="sr-only"> {copy.opensNewTab}</span>
           </a>
         </li>
         <li>
           <a href={`mailto:${social.email}`} aria-label={copy.email}>
-            <Mail size={21.78} />
+            <Mail size={21.78} aria-hidden="true" />
           </a>
         </li>
         <li>

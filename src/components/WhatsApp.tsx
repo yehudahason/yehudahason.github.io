@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { translations, type Language } from "../translations";
 
 type WhatsAppProps = {
@@ -8,16 +9,23 @@ type WhatsAppProps = {
 
 const WhatsApp = ({ padding, fixed = true, language }: WhatsAppProps) => {
   const label = translations[language].openWhatsApp;
+  const [tooltipDismissed, setTooltipDismissed] = useState(false);
   return (
     <a
-      className={`whatsapp-link ${fixed ? "fixed bottom-8 right-8 " : ""}bg-green-500 rounded-full`}
+      className={`whatsapp-link ${fixed ? "fixed bottom-5 end-5 sm:bottom-8 sm:end-8 " : ""}${tooltipDismissed ? "tooltip-dismissed " : ""}bg-green-500 rounded-full`}
       style={
         fixed
           ? { padding: `calc(var(--spacing, 0.25rem) * ${padding})` }
           : undefined
       }
       aria-label={label}
-      href="https://wa.me/972549229952"
+      href="https://wa.me/972549229952?text=Hello%20yehuda%20hason%3A"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") setTooltipDismissed(true);
+      }}
+      onBlur={() => setTooltipDismissed(false)}
+      onFocus={() => setTooltipDismissed(false)}
+      onMouseLeave={() => setTooltipDismissed(false)}
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import PortfolioBackground from "./components/PortfolioBackground";
 import ProjectCard from "./components/ProjectCard";
 import {
@@ -57,6 +57,7 @@ const skills = [
   "Vps",
   "Linux",
   "Codex",
+  "Wordpress",
 ];
 export default function App() {
   const [language, setLanguage] = useState<Language>(() => {
@@ -83,6 +84,26 @@ export default function App() {
   const [query, setQuery] = useState("");
   const [showAll, setShowAll] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+        menuToggleRef.current?.focus();
+      }
+    };
+    const desktopQuery = window.matchMedia("(min-width: 721px)");
+    const onMediaChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setMobileOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    desktopQuery.addEventListener("change", onMediaChange);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      desktopQuery.removeEventListener("change", onMediaChange);
+    };
+  }, [mobileOpen]);
   useLayoutEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.dir = language === "he" ? "rtl" : "ltr";
@@ -131,7 +152,9 @@ export default function App() {
   }
   return (
     <div className="site-shell">
-      <WhatsApp padding={2} language={language} />
+      <a href="#home" className="skip-link">
+        {copy.skipToContent}
+      </a>
       <PortfolioBackground dark={dark} />
       <header className="site-header">
         <div className="container nav-inner">
@@ -139,15 +162,24 @@ export default function App() {
             {/* <span className="brand-symbol">
               Y<span>.</span>
             </span> */}
-            <span className="brand-separator" />
+            {copy.portfolio && (
+              <span className="brand-separator" aria-hidden="true" />
+            )}
             <span className="brand-label">
               {copy.name}
-              <br />
-              {copy.portfolio}
+              {copy.portfolio && (
+                <>
+                  <br />
+                  {copy.portfolio}
+                </>
+              )}
             </span>
           </a>
           <nav aria-label={copy.mainNav}>
-            <ul className={`nav-links ${mobileOpen ? "nav-open" : ""}`}>
+            <ul
+              id="main-nav-list"
+              className={`nav-links ${mobileOpen ? "nav-open" : ""}`}
+            >
               <li>
                 <a onClick={closeMobile} href="#home">
                   {copy.home}
@@ -174,39 +206,52 @@ export default function App() {
             <button
               type="button"
               className="language-toggle"
-              lang={nextLanguage}
+              aria-label={copy.switchLanguage(languageNames[nextLanguage])}
               onClick={() => setLanguage(nextLanguage)}
             >
-              {languageNames[nextLanguage]}
+              <span lang={nextLanguage}>{languageNames[nextLanguage]}</span>
             </button>
             <button
+              type="button"
               className="theme-toggle"
               onClick={() => setDark((d) => !d)}
               aria-label={dark ? copy.switchToLight : copy.switchToDark}
               title={dark ? copy.lightMode : copy.darkMode}
             >
-              {dark ? <Sun size={18} /> : <Moon size={18} />}
+              {dark ? (
+                <Sun size={18} aria-hidden="true" />
+              ) : (
+                <Moon size={18} aria-hidden="true" />
+              )}
             </button>
             <a href="#contact" className="nav-contact">
-              {copy.letsTalk} <ArrowUpRight size={15} />
+              {copy.letsTalk} <ArrowUpRight size={15} aria-hidden="true" />
             </a>
             <button
+              ref={menuToggleRef}
+              type="button"
               className="menu-toggle"
               onClick={() => setMobileOpen((o) => !o)}
               aria-label={copy.toggleMenu}
               aria-expanded={mobileOpen}
+              aria-controls="main-nav-list"
             >
-              {mobileOpen ? <X size={23} /> : <Menu size={23} />}
+              {mobileOpen ? (
+                <X size={23} aria-hidden="true" />
+              ) : (
+                <Menu size={23} aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>
       </header>
 
-      <main id="home">
+      <main id="home" tabIndex={-1}>
         <section className="hero container">
           <div className="hero-copy">
             <div className="eyebrow">
-              <span className="status-dot" /> {copy.available}
+              <span className="status-dot" aria-hidden="true" />{" "}
+              {copy.available}
             </div>
             <h1>
               {copy.heroStart}
@@ -221,10 +266,10 @@ export default function App() {
             </p>
             <div className="hero-buttons">
               <a href="#work" className="primary-btn">
-                {copy.explore} <ArrowUpRight size={18} />
+                {copy.explore} <ArrowUpRight size={18} aria-hidden="true" />
               </a>
               <a href="#about" className="secondary-btn">
-                {copy.moreAbout} <ArrowDown size={17} />
+                {copy.moreAbout} <ArrowDown size={17} aria-hidden="true" />
               </a>
             </div>
             <SocialHero language={language} />
@@ -310,7 +355,7 @@ export default function App() {
             {/* <div>
               <p>Projects delivered</p>
             </div> */}
-            <span className="stat-separator" />
+            <span className="stat-separator" aria-hidden="true" />
             <div>
               <strong dir="ltr">
                 {skills.length}
@@ -318,14 +363,14 @@ export default function App() {
               </strong>
               <p>{copy.technologies}</p>
             </div>
-            <span className="stat-separator" />
+            <span className="stat-separator" aria-hidden="true" />
             <div>
               <strong dir="ltr">
                 100<span>%</span>
               </strong>
               <p>{copy.craft}</p>
             </div>
-            <span className="stat-separator" />
+            <span className="stat-separator" aria-hidden="true" />
             <div>
               <strong>∞</strong>
               <p>{copy.ideas}</p>
@@ -336,7 +381,7 @@ export default function App() {
         <section id="work" className="section work-section container">
           <div className="section-kicker">
             <span>01 / {copy.selectedWork}</span>
-            <span className="section-line" />
+            <span className="section-line" aria-hidden="true" />
           </div>
           <div className="section-heading">
             <div>
@@ -346,7 +391,7 @@ export default function App() {
               <p>{copy.workDescription}</p>
             </div>
             <div className="project-count">
-              <Layers3 size={19} />
+              <Layers3 size={19} aria-hidden="true" />
               {copy.projectCount(projects.length)}
             </div>
           </div>
@@ -358,7 +403,9 @@ export default function App() {
             >
               {categories.map((c) => (
                 <button
+                  type="button"
                   className={category === c ? "active" : ""}
+                  aria-pressed={category === c}
                   onClick={() => selectCategory(c)}
                   key={c}
                 >
@@ -367,7 +414,7 @@ export default function App() {
               ))}
             </div>
             <label className="search-box">
-              <Search size={17} />
+              <Search size={17} aria-hidden="true" />
               <input
                 type="search"
                 dir={query ? "auto" : undefined}
@@ -378,6 +425,9 @@ export default function App() {
               />
             </label>
           </div>
+          <p className="sr-only" aria-live="polite" aria-atomic="true">
+            {filtered.length ? copy.resultsCount(filtered.length) : copy.noProjects}
+          </p>
           {displayed.length ? (
             <div className="projects-grid">
               {displayed.map((p) => (
@@ -391,22 +441,35 @@ export default function App() {
             category === "All Projects" &&
             !query &&
             filtered.length > 6 && (
-              <button className="view-all" onClick={() => setShowAll(true)}>
+              <button
+                type="button"
+                className="view-all"
+                onClick={() => setShowAll(true)}
+              >
                 {copy.viewAll(projects.length)}{" "}
-                <ArrowRight className="directional-icon" size={19} />
+                <ArrowRight
+                  className="directional-icon"
+                  size={19}
+                  aria-hidden="true"
+                />
               </button>
             )}
           {showAll && category === "All Projects" && !query && (
             <button
+              type="button"
               className="view-all"
               onClick={() => {
                 setShowAll(false);
-                document
-                  .getElementById("work")
-                  ?.scrollIntoView({ behavior: "smooth" });
+                const reducedMotion = window.matchMedia(
+                  "(prefers-reduced-motion: reduce)",
+                ).matches;
+                document.getElementById("work")?.scrollIntoView({
+                  behavior: reducedMotion ? "auto" : "smooth",
+                });
               }}
             >
-              {copy.showLess} <ArrowDown className="rotate-180" size={18} />
+              {copy.showLess}{" "}
+              <ArrowDown className="rotate-180" size={18} aria-hidden="true" />
             </button>
           )}
         </section>
@@ -415,7 +478,7 @@ export default function App() {
           <div className="container">
             <div className="section-kicker">
               <span>02 / {copy.aboutMe}</span>
-              <span className="section-line" />
+              <span className="section-line" aria-hidden="true" />
             </div>
             <div className="about-grid">
               <div>
@@ -424,7 +487,7 @@ export default function App() {
                   <br />
                   <span>{copy.aboutAccent}</span>
                 </h2>
-                <div className="about-decoration" dir="ltr">
+                <div className="about-decoration" dir="ltr" aria-hidden="true">
                   <span>&lt;/&gt;</span>
                 </div>
               </div>
@@ -434,7 +497,7 @@ export default function App() {
                 <h3>{copy.toolbox}</h3>
                 <div className="skills">
                   {skills.map((skill) => (
-                    <span key={skill} dir="ltr">
+                    <span key={skill} dir="ltr" lang="en">
                       {skill}
                     </span>
                   ))}
@@ -446,7 +509,7 @@ export default function App() {
 
         <section id="contact" className="contact-section container">
           <div className="contact-panel">
-            <div className="contact-glow" />
+            <div className="contact-glow" aria-hidden="true" />
             <div className="section-kicker">03 / {copy.getInTouch}</div>
             <h2>
               {copy.contactStart}
@@ -456,7 +519,7 @@ export default function App() {
             </h2>
             <p>{copy.contactDescription}</p>
             <a href={`mailto:${social.email}`} className="primary-btn">
-              {copy.emailMe} <ArrowUpRight size={19} />
+              {copy.emailMe} <ArrowUpRight size={19} aria-hidden="true" />
             </a>
             <div className="contact-bottom">
               <span>{copy.contactTagline}</span>
@@ -470,16 +533,19 @@ export default function App() {
           {/* <span>
             Y<span>.</span>
           </span> */}
-          <small>{copy.designed}</small>
+          {copy.designed && <small>{copy.designed}</small>}
         </div>
         <p>
           <bdi dir="ltr">© {new Date().getFullYear()}</bdi> {copy.name}.{" "}
           {copy.rightsReserved}
         </p>
         <div className="footer-links">
-          <a href="#home">{copy.backToTop}</a>
+          <a href="#home">
+            {copy.backToTop} <span aria-hidden="true">↑</span>
+          </a>
         </div>
       </footer>
+      <WhatsApp padding={2} language={language} />
     </div>
   );
 }

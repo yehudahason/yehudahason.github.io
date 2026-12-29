@@ -10,6 +10,7 @@ export default function ProjectCard({
   language: Language;
 }) {
   const { title, description } = language === "he" ? project.he : project;
+  const isLatinTitle = language === "he" && !/[\u0590-\u05FF]/.test(title);
   const copy = translations[language];
   const baseUrl = (import.meta as ImportMeta & { env: { BASE_URL: string } })
     .env.BASE_URL;
@@ -66,38 +67,38 @@ export default function ProjectCard({
           {copy.project} / {String(project.id).padStart(2, "0")}
         </span>
 
-        <a
-          href={project.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="project-open"
-          aria-label={copy.openProject(title)}
-        >
+        <span className="project-open" aria-hidden="true">
           <ArrowUpRight size={19} />
-        </a>
+        </span>
       </div>
 
       <div className="project-details">
         <div className="project-meta">
           <span>{categoryLabels[language][project.category]}</span>
-          <span className="meta-divider">·</span>
-          <span dir="ltr">{project.stack.join(" / ")}</span>
+          <span className="meta-divider" aria-hidden="true">
+            ·
+          </span>
+          <span dir="ltr" lang="en">
+            {project.stack.join(" / ")}
+          </span>
         </div>
 
         <div className="project-title-row">
           <h3>
-            <bdi>{title}</bdi>
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="project-title-link"
+            >
+              <bdi lang={isLatinTitle ? "en" : undefined}>{title}</bdi>
+              <span className="sr-only"> {copy.opensNewTab}</span>
+            </a>
           </h3>
 
-          <a
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={copy.visitProject(title)}
-            className="title-arrow"
-          >
+          <span className="title-arrow" aria-hidden="true">
             <ArrowUpRight size={19} />
-          </a>
+          </span>
         </div>
 
         <p>{description}</p>

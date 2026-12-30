@@ -38,7 +38,7 @@
 }
 
 html {
-  scroll-padding-top: 92px;
+  scroll-padding-top: 73px;
 }
 
 body {
@@ -149,7 +149,7 @@ h3,
 }
 
 .nav-inner {
-  height: 83px;
+  padding-block: 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1328,19 +1328,23 @@ h3,
 }
 
 @media (max-width: 720px) {
+  html {
+    scroll-padding-top: 65px;
+  }
+
   .container {
     padding-left: 21px;
     padding-right: 21px;
   }
 
   .nav-inner {
-    height: 69px;
+    padding-block: 7px;
   }
 
   .nav-links {
     display: none;
     position: absolute;
-    top: 69px;
+    top: 100%;
     left: 0;
     right: 0;
     flex-direction: column;

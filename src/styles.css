@@ -460,6 +460,13 @@ h3,
   overflow: hidden;
 }
 
+:root:not(.dark) .code-card {
+  border-color: var(--border);
+  background: var(--surface);
+  color: #111827;
+  box-shadow: 0 35px 95px #24305a29;
+}
+
 .code-card-head {
   height: 49px;
   display: flex;
@@ -471,6 +478,12 @@ h3,
   font-family: monospace;
   font-size: 11px;
   color: #8790a6;
+}
+
+:root:not(.dark) .code-card-head {
+  border-color: var(--border);
+  color: #273449;
+  font-weight: 600;
 }
 
 .code-dots {
@@ -517,6 +530,24 @@ h3,
 .code-lines b {
   font-weight: 400;
   color: #f8ba72;
+}
+
+:root:not(.dark) .code-lines {
+  font-weight: 600;
+}
+
+:root:not(.dark) .code-lines em {
+  color: #243e55;
+}
+
+:root:not(.dark) .code-lines strong {
+  font-weight: inherit;
+  color: #075039;
+}
+
+:root:not(.dark) .code-lines b {
+  font-weight: inherit;
+  color: #753506;
 }
 
 .code-spacer {

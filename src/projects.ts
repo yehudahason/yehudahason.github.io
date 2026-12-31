@@ -374,24 +374,6 @@ export const projects: Project[] = [
   },
   {
     id: 24,
-    title: "Body Mass Index Calculator",
-    category: "Web App",
-    description:
-      "A responsive and accessible calculator that calculates BMI based on height and weight.",
-    he: {
-      title: "מחשבון מדד מסת הגוף",
-      description:
-        "מחשבון נגיש ורספונסיבי לחישוב מדד מסת הגוף (BMI) על סמך גובה ומשקל.",
-    },
-    stack: ["React", "TypeScript", "CSS"],
-    color: "cyan",
-    url: "https://yehudahason.github.io/Body-Mass-Index-calculator/",
-    featured: true,
-    image: "bmi.png",
-  },
-
-  {
-    id: 25,
     title: "Tip calculator",
     category: "Web App",
     description: "tip-calculator-app",
@@ -406,7 +388,7 @@ export const projects: Project[] = [
     image: "tipcalc.png",
   },
   {
-    id: 26,
+    id: 25,
     title: "Password generator",
     category: "Web App",
     description: "password-generator-app",
@@ -422,22 +404,7 @@ export const projects: Project[] = [
   },
 
   {
-    id: 27,
-    title: "Meet",
-    category: "Landing Page",
-    description: "Meet-landing-page",
-    he: {
-      title: "Meet",
-      description: "דף נחיתה ל־Meet",
-    },
-    stack: ["HTML", "CSS"],
-    color: "cyan",
-    url: "https://yehudahason.github.io/Meet-landing-page/",
-    featured: true,
-    image: "meet.png",
-  },
-  {
-    id: 28,
+    id: 26,
     title: "Photosnap website",
     category: "Frontend",
     description: "Photosnap website",
@@ -453,7 +420,7 @@ export const projects: Project[] = [
   },
 
   {
-    id: 29,
+    id: 27,
     title: "Interactive pricing",
     category: "Frontend",
     description: "Interactive-pricing-component",
@@ -468,7 +435,7 @@ export const projects: Project[] = [
     image: "pricing.png",
   },
   {
-    id: 30,
+    id: 28,
     title: "Let's Go!",
     category: "Full Stack",
     description: 'Final Project of \"Let\'s Go!\" by Alex Edwards.',
@@ -483,7 +450,7 @@ export const projects: Project[] = [
     image: "sippets.png",
   },
   {
-    id: 31,
+    id: 29,
     title: "Mortgage Calculator",
     category: "Web App",
     description: "Mortgage-Calculator",
@@ -498,7 +465,7 @@ export const projects: Project[] = [
     image: "mortgage.png",
   },
   {
-    id: 32,
+    id: 30,
     title: "Conference ticket",
     category: "Web App",
     description: "conference-ticket-generator",
@@ -514,7 +481,7 @@ export const projects: Project[] = [
   },
 
   {
-    id: 33,
+    id: 31,
     title: "Launch count down timer",
     category: "Web App",
     description: "Launch count down timer",
@@ -529,7 +496,7 @@ export const projects: Project[] = [
     image: "countdown.png",
   },
   {
-    id: 34,
+    id: 32,
     title: "News Letters Sign up",
     category: "Frontend",
     description: "newsletter-sign-up-with-success-message",
@@ -544,7 +511,7 @@ export const projects: Project[] = [
     image: "newsletters.png",
   },
   {
-    id: 35,
+    id: 33,
     title: "Savings Tracker",
     category: "Web App",
     description:
@@ -559,5 +526,54 @@ export const projects: Project[] = [
     url: "https://yehudahason.github.io/savings-tracker/",
     featured: true,
     image: "savings-tracker.png",
+  },
+  {
+    id: 34,
+    title: "Body Mass Index Calculator",
+    category: "Web App",
+    description:
+      "A responsive and accessible calculator that calculates BMI based on height and weight.",
+    he: {
+      title: "מחשבון מדד מסת הגוף",
+      description:
+        "מחשבון נגיש ורספונסיבי לחישוב מדד מסת הגוף (BMI) על סמך גובה ומשקל.",
+    },
+    stack: ["React", "TypeScript", "CSS"],
+    color: "cyan",
+    url: "https://yehudahason.github.io/Body-Mass-Index-calculator/",
+    featured: true,
+    image: "bmi.png",
+  },
+  {
+    id: 35,
+    title: "Meet",
+    category: "Landing Page",
+    description: "Meet-landing-page",
+    he: {
+      title: "Meet",
+      description: "דף נחיתה ל־Meet",
+    },
+    stack: ["HTML", "CSS"],
+    color: "cyan",
+    url: "https://yehudahason.github.io/Meet-landing-page/",
+    featured: true,
+    image: "meet.png",
+  },
+  {
+    id: 36,
+    title: "E-commerce Product Page",
+    category: "E-commerce",
+    description:
+      "A responsive product page with an accessible image gallery and interactive shopping cart.",
+    he: {
+      title: "דף מוצר למסחר אלקטרוני",
+      description:
+        "דף מוצר רספונסיבי עם גלריית תמונות נגישה ועגלת קניות אינטראקטיבית.",
+    },
+    stack: ["React", "TypeScript", "Tailwind CSS"],
+    color: "cyan",
+    url: "https://yehudahason.github.io/E-commerce-product-page/#product",
+    featured: true,
+    image: "ecommerce-product-page.png",
   },
 ];

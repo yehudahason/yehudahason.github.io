@@ -576,4 +576,21 @@ export const projects: Project[] = [
     featured: true,
     image: "ecommerce-product-page.png",
   },
+  {
+    id: 37,
+    title: "Loopstudios Landing Page",
+    category: "Landing Page",
+    description:
+      "A responsive virtual reality studio landing page with accessible mobile navigation.",
+    he: {
+      title: "Loopstudios",
+      description:
+        "דף נחיתה רספונסיבי לסטודיו למציאות מדומה, עם תפריט ניווט נגיש במובייל.",
+    },
+    stack: ["HTML", "SCSS", "JavaScript"],
+    color: "cyan",
+    url: "https://yehudahason.github.io/loopstudios-landing-page/",
+    featured: true,
+    image: "loopstudios.png",
+  },
 ];

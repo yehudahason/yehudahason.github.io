@@ -15,7 +15,7 @@ import {
   Sun,
   X,
 } from "lucide-react";
-import { projects } from "./projects";
+import { projectCategories, projects } from "./projects";
 import SocialHero from "./components/SocialHero";
 import WhatsApp from "./components/WhatsApp";
 import {
@@ -25,14 +25,7 @@ import {
   type Language,
 } from "./translations";
 
-const categories = [
-  "All Projects",
-  "Web App",
-  "Frontend",
-  "Landing Page",
-  "Full Stack",
-  // "E-commerce",
-] as const;
+const categories = ["All Projects", ...projectCategories] as const;
 export const social = {
   github: "https://github.com/yehudahason",
   linkedin: "https://www.linkedin.com/in/yehuda-hason-974aa62ab/",
